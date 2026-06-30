@@ -1,0 +1,31 @@
+﻿# RDK X5 / D-Robotics hb_mapper conversion config for the opset11-compatible
+# working copy of the current best av_cross_attention model.
+
+model_parameters:
+  onnx_model: './av_cross_attention_modality_dropout_best_opset11_surgery.onnx'
+  march: 'bayes-e'
+  layer_out_dump: false
+  working_dir: './model_output_opset11_surgery'
+  output_model_file_prefix: 'av_cross_attention_opset11_surgery'
+
+input_parameters:
+  input_name: 'video;audio'
+  input_shape: '1x8x3x224x224;1x1x128x128'
+  input_type_train: 'featuremap;featuremap'
+  input_layout_train: 'NCHW;NCHW'
+  input_type_rt: 'featuremap;featuremap'
+  input_layout_rt: 'NCHW;NCHW'
+  norm_type: 'no_preprocess;no_preprocess'
+
+calibration_parameters:
+  calibration_type: 'skip'
+  preprocess_on: false
+  cal_data_type: 'float32;float32'
+
+compiler_parameters:
+  compile_mode: 'latency'
+  debug: true
+  optimize_level: 'O2'
+  core_num: 1
+
+

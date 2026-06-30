@@ -1,0 +1,11 @@
+﻿torch
+numpy
+opencv-python
+Pillow
+librosa
+soundfile
+scipy
+onnx
+onnxruntime
+paramiko
+

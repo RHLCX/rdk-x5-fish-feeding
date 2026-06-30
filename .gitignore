@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env
+datasets/
+checkpoints/
+onnx_models/
+outputs/
+logs/
+tmp/
+*.pth
+*.onnx
+*.bin
+*.mp4
+*.wav
+*.rar
+*.zip

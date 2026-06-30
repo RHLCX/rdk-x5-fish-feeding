@@ -1,0 +1,34 @@
+﻿# RDK X5 / D-Robotics hb_mapper calibrated conversion config.
+#
+# This uses 128 balanced, already-preprocessed float32 featuremap samples:
+# 32 none, 32 weak, 32 medium, 32 strong.
+
+model_parameters:
+  onnx_model: './av_cross_attention_modality_dropout_best_opset11_surgery.onnx'
+  march: 'bayes-e'
+  layer_out_dump: false
+  working_dir: './model_output_opset11_surgery_kl_calib128'
+  output_model_file_prefix: 'av_cross_attention_opset11_surgery_kl_calib128'
+
+input_parameters:
+  input_name: 'audio;video'
+  input_shape: '1x1x128x128;1x8x3x224x224'
+  input_type_train: 'featuremap;featuremap'
+  input_layout_train: 'NCHW;NCHW'
+  input_type_rt: 'featuremap;featuremap'
+  input_layout_rt: 'NCHW;NCHW'
+  norm_type: 'no_preprocess;no_preprocess'
+
+calibration_parameters:
+  calibration_type: 'kl'
+  preprocess_on: false
+  cal_data_dir: './calibration_data/calib128/audio_f32;./calibration_data/calib128/video_f32'
+  cal_data_type: 'float32;float32'
+
+compiler_parameters:
+  compile_mode: 'latency'
+  debug: true
+  optimize_level: 'O2'
+  core_num: 1
+
+
